@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>❤ Cennet'e Özel</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- ========== LOADING SCREEN ========== -->
+    <div class="loader" id="loader">
+        <div class="loader-heart">❤</div>
+        <div class="loader-text">Hazırlanıyor...</div>
+    </div>
+
+    <!-- ========== SCROLL PROGRESS ========== -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- ========== MUSIC TOGGLE ========== -->
+    <button class="music-toggle" id="musicToggle" title="Müzik Aç/Kapat">
+        <span class="music-icon" id="musicIcon">♪</span>
+    </button>
+    <div id="youtubePlayer" style="position:fixed; top:-9999px; left:-9999px; width:1px; height:1px; pointer-events:none;"></div>
+
+    <!-- =============================================
+         SECTION 1 — HERO: YILDIZLI GECE
+         ============================================= -->
+    <section class="section hero-section" id="hero">
+        <canvas id="starsCanvas"></canvas>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <p class="hero-pretitle">Bu gece sana özel...</p>
+            <h1 class="hero-name">Cennet</h1>
+            <div class="hero-line"></div>
+            <p class="hero-date">14 Şubat 2026</p>
+        </div>
+        <div class="scroll-indicator" id="scrollIndicator">
+            <span>Keşfet</span>
+            <div class="scroll-arrows">
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============================================
+         SECTION 2 — BİZİM HİKAYEMİZ
+         ============================================= -->
+    <section class="section timeline-section" id="story">
+        <div class="section-header">
+            <h2 class="section-title">Bizim Hikayemiz</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-line"></div>
+
+            <!-- ITEM 1 -->
+            <div class="timeline-item tl-left">
+                <div class="timeline-dot"><span>❤</span></div>
+                <div class="timeline-card">
+                    <span class="timeline-date">İlk Gün</span>
+                    <h3>İlk Temas</h3>
+                    <p>İnsan hastalandığına sevinir mi? İyiki hastalanmışım :)</p>
+                    <div class="timeline-photo">
+                        <img src="{{ url_for('static', filename='images/ilk temas.jpg') }}" alt="İlk Temas" style="width:100%; border-radius:10px;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ITEM 2 -->
+            <div class="timeline-item tl-right">
+                <div class="timeline-dot"><span>✨</span></div>
+                <div class="timeline-card">
+                    <span class="timeline-date">İlk Buluşma</span>
+                    <h3>İlk Dokunuş</h3>
+                    <p>Tavşan gibi bakan o gözler ve kendini deli yapan yüzün hala aklımda :) İyiki...</p>
+                    <div class="timeline-photo">
+                        <img src="{{ url_for('static', filename='images/ilk dokunuş.jpg') }}" alt="İlk Dokunuş" style="width:100%; border-radius:10px;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ITEM 3 -->
+            <div class="timeline-item tl-left">
+                <div class="timeline-dot"><span>💍</span></div>
+                <div class="timeline-card">
+                    <span class="timeline-date">30 Nisan 2025</span>
+                    <h3>Birlikte</h3>
+                    <p>O gün resmen "biz" olduk. Hayatımın en güzel kararıydı. Seninle her şey daha güzel.</p>
+                    <div class="timeline-photo">
+                        <img src="{{ url_for('static', filename='images/Birlikte.jpg') }}" alt="Birlikte" style="width:100%; border-radius:10px;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ITEM 4 -->
+            <div class="timeline-item tl-right">
+                <div class="timeline-dot"><span>🌹</span></div>
+                <div class="timeline-card">
+                    <span class="timeline-date">Bugün ve Sonrası</span>
+                    <h3>Devam Ediyor…</h3>
+                    <p>Her gün seninle yeni bir sayfa. Bu hikayenin sonu yok, sonu SENSİN..</p>
+                    <div class="timeline-photo">
+                        <img src="{{ url_for('static', filename='images/Devam ediyor.jpg') }}" alt="Devam Ediyor" style="width:100%; border-radius:10px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============================================
+         SECTION 3 — SAYAÇ
+         ============================================= -->
+    <section class="section counter-section" id="counter">
+        <canvas id="particlesCanvas"></canvas>
+        <div class="counter-content">
+            <h2 class="counter-title">Seninle Geçen Her An</h2>
+            <div class="counter-grid">
+                <div class="counter-item">
+                    <span class="counter-number" id="cDays">000</span>
+                    <span class="counter-label">Gün</span>
+                </div>
+                <div class="counter-sep">:</div>
+                <div class="counter-item">
+                    <span class="counter-number" id="cHours">00</span>
+                    <span class="counter-label">Saat</span>
+                </div>
+                <div class="counter-sep">:</div>
+                <div class="counter-item">
+                    <span class="counter-number" id="cMinutes">00</span>
+                    <span class="counter-label">Dakika</span>
+                </div>
+                <div class="counter-sep">:</div>
+                <div class="counter-item">
+                    <span class="counter-number" id="cSeconds">00</span>
+                    <span class="counter-label">Saniye</span>
+                </div>
+            </div>
+            <p class="counter-subtitle">ve daha nice güzel günler birlikte…</p>
+        </div>
+    </section>
+
+    <!-- =============================================
+         SECTION 4 — AŞK MEKTUBU
+         ============================================= -->
+    <section class="section letter-section" id="letter">
+        <div class="letter-container">
+            <div class="letter-glow"></div>
+            <div class="letter-paper">
+                <div class="letter-icon">💌</div>
+                <div class="letter-body" id="letterBody">
+                    <p class="letter-line">Aşk Parçası,</p>
+                    <p class="letter-line">&nbsp;</p>
+                    <p class="letter-line">Önemli bir gün değil biliyorum,</p>
+                    <p class="letter-line">Seni sevmek için 14 Şubat'a ihtiyaç yok</p>
+                    <p class="letter-line">ama bugünü feodaller çıkarmış :)</p>
+                    <p class="letter-line">&nbsp;</p>
+                    <p class="letter-line">Bende senin güzel yüzünü güldürmek için</p>
+                    <p class="letter-line">elimden geleni yapmak istedim.</p>
+                    <p class="letter-line">&nbsp;</p>
+                    <p class="letter-line">Seni seviyorum AŞK ❤️</p>
+                </div>
+                <div class="letter-signature">Seni Çok Seven ❤</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============================================
+         SECTION 5 — FİNALE
+         ============================================= -->
+    <section class="section finale-section" id="finale">
+        <div class="petals-container" id="petalsContainer"></div>
+        <canvas id="finaleCanvas"></canvas>
+        <div class="finale-content">
+            <div class="heart-wrapper">
+                <div class="heart-glow"></div>
+                <div class="heart-shape"></div>
+            </div>
+            <h2 class="finale-title">Seni Seviyorum</h2>
+            <h1 class="finale-name">Cennet</h1>
+            <div class="finale-divider"></div>
+            <p class="finale-message">Sevgililer Günün Kutlu Olsun</p>
+            <div class="finale-emoji">❤ 🌹 ❤</div>
+        </div>
+    </section>
+
+    <!-- ========== SCRIPTS ========== -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <script>
+        // YouTube IFrame API
+        var tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        var firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        var ytPlayer;
+        function onYouTubeIframeAPIReady() {
+            ytPlayer = new YT.Player('youtubePlayer', {
+                videoId: 'hvqc8lPmCfU',
+                playerVars: {
+                    autoplay: 0,
+                    loop: 1,
+                    playlist: 'hvqc8lPmCfU'
+                },
+                events: {
+                    'onReady': function(event) {
+                        event.target.setVolume(60);
+                    }
+                }
+            });
+        }
+    </script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
